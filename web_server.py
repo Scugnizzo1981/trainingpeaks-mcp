@@ -1,13 +1,10 @@
 import os
 import uvicorn
-from mcp.server.fastmcp import FastMCP
 import tp_mcp.server as tp_mod
 
-# Recupera l'istanza server o FastMCP dal modulo originale
 app_obj = getattr(tp_mod, "mcp", None) or getattr(tp_mod, "server", None)
 
-if isinstance(app_obj, FastMCP):
-    # Usa il trasporto Streamable HTTP moderno su /mcp
+if hasattr(app_obj, "streamable_http_app"):
     app = app_obj.streamable_http_app()
 else:
     from mcp.server.sse import SseServerTransport
