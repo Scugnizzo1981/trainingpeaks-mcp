@@ -4,8 +4,9 @@ import tp_mcp.server as tp_mod
 
 app_obj = getattr(tp_mod, "mcp", None) or getattr(tp_mod, "server", None)
 
+# In mcp 2.x, MCPServer espone streamable_http_app() per il trasporto HTTP moderno
 if hasattr(app_obj, "streamable_http_app"):
-    app = app_obj.streamable_http_app()
+    app = app_obj.streamable_http_app(host="0.0.0.0")
 else:
     from mcp.server.sse import SseServerTransport
     from starlette.applications import Starlette
